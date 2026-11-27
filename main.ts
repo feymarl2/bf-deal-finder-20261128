@@ -1,3 +1,4 @@
+// RealDeal BF entry program: hands in the checked-deals site in app/ with its screenshots and dossier.
 // A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
 // folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
 // own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
