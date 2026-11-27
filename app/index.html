@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RealDeal BF — Black Friday deals, checked</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">RD</div>
+    <div>
+      <h1>RealDeal BF</h1>
+      <p>Black Friday &amp; Cyber Monday deals, found and price-checked by an agent. Every card says when its price was read and where.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="compare" id="compare"></section>
+
+<section class="controls">
+  <label class="search">
+    <span>Search deals</span>
+    <input id="q" type="search" placeholder="Try: AirPods, OLED, vacuum…" autocomplete="off">
+  </label>
+  <label>
+    <span>Category</span>
+    <select id="cat"></select>
+  </label>
+  <label>
+    <span>Store</span>
+    <select id="store"></select>
+  </label>
+  <label>
+    <span>Discount</span>
+    <select id="disc">
+      <option value="0">Any discount</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </label>
+  <label>
+    <span>Sort</span>
+    <select id="sort">
+      <option value="score">Best deal first</option>
+      <option value="discount">Biggest % off</option>
+      <option value="saving">Biggest $ saving</option>
+      <option value="price">Lowest price</option>
+    </select>
+  </label>
+</section>
+
+<p class="count" id="count"></p>
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount.</p>
+
+<footer>
+  <p>Prices checked 28 Nov 2026, 05:30 WIB against store pages and a deals roundup that names each store. Prices can change or sell out — the store link opens the product at its store. Deal signal: 50%+ off = real deal, 30–49% = strong price, 15–29% = routine sale, under 15% = thin cut.</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
