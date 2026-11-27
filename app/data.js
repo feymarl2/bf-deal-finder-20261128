@@ -1,30 +1,236 @@
-// Deals found and checked by the agent on 28 Nov 2026 (WIB) against store
-// pages and the deals roundup that names each store. Prices can change or
-// sell out; every card shows when its price was checked and where it was read.
-export const CHECKED = "28 Nov 2026, 05:30 WIB";
+// RealDeal BF — deal data collected and checked by the agent.
+// Every entry carries the store link, the price seen, and where it was checked.
+window.CHECKED = "28 Nov 2026, 05:30 WIB";
 
-export const deals = [
-  { id: "hisense-98-qd5", product: "Hisense 98-inch QD5 Hi-QLED 4K Fire TV (2026)", store: "Best Buy", category: "TVs", price: 799.99, was: 2499.99, url: "https://www.bestbuy.com/site/6685580.p?skuId=6685580", source: "Best Buy product page", note: "Doorbuster, ends 28 Nov" },
-  { id: "lg-c6-oled", product: "LG 65-inch C6 OLED 4K TV", store: "Best Buy", category: "TVs", price: 1399.99, was: 2699.99, url: "https://www.bestbuy.com/site/searchpage.jsp?st=LG+65+C6+OLED", source: "The Shortcut roundup, checked Fri afternoon", note: "OLED at half its usual price" },
-  { id: "vizio-75-quantum", product: "VIZIO 75-inch Quantum QLED TV", store: "Walmart", category: "TVs", price: 348, was: 428, url: "https://www.walmart.com/ip/19310915562", source: "Walmart product page via live-checked roundup", note: "Big screen, thin cut" },
-  { id: "onn-43-tv", product: "onn 43-inch 1080p Smart TV", store: "Walmart", category: "TVs", price: 89, was: 178, url: "https://www.walmart.com/search?q=onn+43+inch+1080p+smart+tv", source: "The Shortcut roundup, checked Fri afternoon", note: "Half price budget TV" },
-  { id: "airpods-pro-3-walmart", product: "Apple AirPods Pro 3", store: "Walmart", category: "Audio", price: 149, was: 249, url: "https://www.walmart.com/search?q=airpods+pro+3", source: "The Shortcut roundup, checked Fri afternoon", note: "Same $149 at three stores" },
-  { id: "airpods-pro-3-amazon", product: "Apple AirPods Pro 3", store: "Amazon", category: "Audio", price: 149, was: 249, url: "https://www.amazon.com/s?k=airpods+pro+3", source: "The Shortcut roundup, checked Fri afternoon", note: "Lowest price yet, matched everywhere" },
-  { id: "airpods-pro-3-target", product: "Apple AirPods Pro 3", store: "Target", category: "Audio", price: 149.99, was: 249.99, url: "https://www.target.com/s?searchTerm=airpods+pro+3", source: "The Shortcut roundup, checked Fri afternoon", note: "Target matches the market low" },
-  { id: "beats-studio-pro", product: "Beats Studio Pro Headphones", store: "Walmart", category: "Audio", price: 99, was: 299, url: "https://www.walmart.com/search?q=beats+studio+pro", source: "The Shortcut roundup, checked Fri afternoon", note: "Two thirds off" },
-  { id: "sony-xm5", product: "Sony WH-1000XM5 Noise-Canceling Headphones", store: "Best Buy", category: "Audio", price: 169.99, was: 398, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM5", source: "The Shortcut roundup, checked Fri afternoon", note: "Flagship ANC under $170" },
-  { id: "jbl-flip-6", product: "JBL Flip 6 Portable Speaker", store: "Walmart", category: "Audio", price: 89.95, was: 129.95, url: "https://www.walmart.com/ip/5037017627", source: "Walmart product page via live-checked roundup", note: "Solid, not spectacular" },
-  { id: "switch-2-bundle", product: "Nintendo Switch 2 Mario Kart World Bundle", store: "Walmart", category: "Gaming", price: 499, was: 549.99, url: "https://www.walmart.com/ip/Nintendo-Switch-2-Mario-Kart-World-Bundle/20865751029", source: "Walmart product page via roundup link", note: "Small cut, high demand" },
-  { id: "quest-3s", product: "Meta Quest 3S 128GB", store: "Walmart", category: "Gaming", price: 297, was: 349.99, url: "https://www.walmart.com/search?q=meta+quest+3s+128gb", source: "The Shortcut roundup, checked Fri afternoon", note: "Entry VR, modest cut" },
-  { id: "dualsense", product: "PS5 DualSense Controller", store: "Walmart", category: "Gaming", price: 54, was: 74.99, url: "https://www.walmart.com/search?q=ps5+dualsense+controller", source: "The Shortcut roundup, checked Fri afternoon", note: "Matches Target at $54.99" },
-  { id: "ff7-rebirth", product: "Final Fantasy VII Rebirth (PS5)", store: "Walmart", category: "Gaming", price: 15, was: 19.93, url: "https://www.walmart.com/ip/11279947008", source: "Walmart product page via live-checked roundup", note: "Cheap game, thin discount" },
-  { id: "galaxy-s26-ultra", product: "Samsung Galaxy S26 Ultra 256GB", store: "Amazon", category: "Phones & Tablets", price: 949.99, was: 1399.99, url: "https://www.amazon.com/dp/B0G4SX6C1G", source: "The Shortcut roundup, checked Fri afternoon", note: "$450 off the flagship" },
-  { id: "ipad-a16", product: "Apple iPad (A16) 11-inch Wi-Fi", store: "Target", category: "Phones & Tablets", price: 379.99, was: 449.99, url: "https://www.target.com/p/apple-ipad-a16-10-9-inch-wi-fi-2025-11th-generation/-/A-94651515", source: "Target product page", note: "From $379.99 by storage" },
-  { id: "macbook-neo", product: "Apple MacBook Neo (A18 Pro) 256GB", store: "Target", category: "Phones & Tablets", price: 649.99, was: 699.99, url: "https://www.target.com/s?searchTerm=macbook+neo", source: "Target listing, checked Fri afternoon", note: "Only $50 off — routine" },
-  { id: "apple-watch-12", product: "Apple Watch Series 12 42mm", store: "Target", category: "Phones & Tablets", price: 299.99, was: 399.99, url: "https://www.target.com/s?searchTerm=apple+watch+series+12", source: "The Shortcut roundup, checked Fri afternoon", note: "All-time low per roundup" },
-  { id: "fire-tv-stick", product: "Amazon Fire TV Stick 4K", store: "Amazon", category: "Home", price: 19.99, was: 59.99, url: "https://www.amazon.com/s?k=fire+tv+stick+4k", source: "The Shortcut roundup, checked Fri afternoon", note: "Two thirds off streaming stick" },
-  { id: "echo-studio", product: "Amazon Echo Studio", store: "Amazon", category: "Home", price: 159.99, was: 219.99, url: "https://www.amazon.com/s?k=echo+studio", source: "The Shortcut roundup, checked Fri afternoon", note: "Decent smart-speaker cut" },
-  { id: "keurig-k-express", product: "Keurig K-Express Coffee Maker", store: "Walmart", category: "Home", price: 35, was: 68.99, url: "https://www.walmart.com/ip/53986352", source: "Walmart product page via live-checked roundup", note: "Half price coffee maker" },
-  { id: "shark-la490", product: "Shark Detect Lift-Away LA490 Vacuum", store: "Walmart", category: "Home", price: 144, was: 379.99, url: "https://www.walmart.com/ip/19810256956", source: "Walmart product page via live-checked roundup", note: "62% off, biggest home cut" },
-  { id: "lego-jesko", product: "LEGO Technic Koenigsegg Jesko", store: "Walmart", category: "Toys", price: 24.99, was: 49.99, url: "https://www.walmart.com/ip/9230892086", source: "Walmart product page via live-checked roundup", note: "Half price Technic set" },
+window.DEALS = [
+  {
+    product: 'Hisense 98" QD5 QLED TV',
+    store: "Best Buy",
+    category: "TVs",
+    price: 799.99,
+    was: 2499.99,
+    url: "https://www.bestbuy.com/site/6685580.p?skuId=6685580",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Doorbuster; store page showed the same price."
+  },
+  {
+    product: 'LG 65" C6 OLED TV',
+    store: "Best Buy",
+    category: "TVs",
+    price: 1399.99,
+    was: 2699.99,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=lg+c6+oled+65",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Flagship OLED at about half its list price."
+  },
+  {
+    product: "iPhone Air",
+    store: "Best Buy",
+    category: "Phones",
+    price: 799,
+    was: 1099,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=iphone+air",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "$300 off the newest thin iPhone."
+  },
+  {
+    product: "AirPods Pro 3",
+    store: "Best Buy",
+    category: "Audio",
+    price: 149,
+    was: 249,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=airpods+pro+3",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Same $149 at three stores."
+  },
+  {
+    product: "Sony WH-1000XM5",
+    store: "Best Buy",
+    category: "Audio",
+    price: 169.99,
+    was: 398,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=sony+wh-1000xm5",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Under half price for flagship ANC headphones."
+  },
+  {
+    product: "Nintendo Switch 2 Mario Kart World Bundle",
+    store: "Walmart",
+    category: "Gaming",
+    price: 499,
+    was: 549.99,
+    url: "https://www.walmart.com/ip/Nintendo-Switch-2-Mario-Kart-World-Bundle/20865751029",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Only $50 off; thin cut, listed for completeness."
+  },
+  {
+    product: "AirPods Pro 3",
+    store: "Walmart",
+    category: "Audio",
+    price: 149,
+    was: 249,
+    url: "https://www.walmart.com/search?q=airpods+pro+3",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Matches Best Buy and Amazon at $149."
+  },
+  {
+    product: "Meta Quest 3S 128GB",
+    store: "Walmart",
+    category: "Gaming",
+    price: 297,
+    was: 349.99,
+    url: "https://www.walmart.com/search?q=meta+quest+3s",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Cheapest current-gen VR headset deal."
+  },
+  {
+    product: "Beats Studio Pro",
+    store: "Walmart",
+    category: "Audio",
+    price: 99,
+    was: 299,
+    url: "https://www.walmart.com/search?q=beats+studio+pro",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Two-thirds off."
+  },
+  {
+    product: "PS5 DualSense Controller",
+    store: "Walmart",
+    category: "Gaming",
+    price: 54,
+    was: 74.99,
+    url: "https://www.walmart.com/search?q=dualsense+controller",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Standard controller discount."
+  },
+  {
+    product: 'onn 43" 4K TV',
+    store: "Walmart",
+    category: "TVs",
+    price: 89,
+    was: 178,
+    url: "https://www.walmart.com/search?q=onn+43+4k+tv",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Half price budget TV."
+  },
+  {
+    product: 'VIZIO 75" Quantum QLED TV',
+    store: "Walmart",
+    category: "TVs",
+    price: 348,
+    was: 428,
+    url: "https://www.walmart.com/ip/19310915562",
+    source: "Live-checked roundup, 27 Nov",
+    note: "Big-screen QLED under $350."
+  },
+  {
+    product: "JBL Flip 6",
+    store: "Walmart",
+    category: "Audio",
+    price: 89.95,
+    was: 129.95,
+    url: "https://www.walmart.com/ip/5037017627",
+    source: "Live-checked roundup, 27 Nov",
+    note: "Portable speaker, modest cut."
+  },
+  {
+    product: "Keurig K-Express",
+    store: "Walmart",
+    category: "Home",
+    price: 35,
+    was: 68.99,
+    url: "https://www.walmart.com/ip/53986352",
+    source: "Live-checked roundup, 27 Nov",
+    note: "Half-price coffee maker."
+  },
+  {
+    product: "LEGO Technic Jesko",
+    store: "Walmart",
+    category: "Toys",
+    price: 24.99,
+    was: 49.99,
+    url: "https://www.walmart.com/ip/9230892086",
+    source: "Live-checked roundup, 27 Nov",
+    note: "Half price Technic set."
+  },
+  {
+    product: "Shark Detect Lift-Away LA490",
+    store: "Walmart",
+    category: "Home",
+    price: 144,
+    was: 379.99,
+    url: "https://www.walmart.com/ip/19810256956",
+    source: "Live-checked roundup, 27 Nov",
+    note: "Deep cut on a stick vacuum."
+  },
+  {
+    product: "Final Fantasy VII Rebirth PS5",
+    store: "Walmart",
+    category: "Gaming",
+    price: 15,
+    was: 19.93,
+    url: "https://www.walmart.com/ip/11279947008",
+    source: "Live-checked roundup, 27 Nov",
+    note: "Small cut on an already cheap game."
+  },
+  {
+    product: "AirPods Pro 3",
+    store: "Amazon",
+    category: "Audio",
+    price: 149,
+    was: 249,
+    url: "https://www.amazon.com/s?k=airpods+pro+3",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Third store at $149."
+  },
+  {
+    product: "Samsung Galaxy S26 Ultra 256GB",
+    store: "Amazon",
+    category: "Phones",
+    price: 949.99,
+    was: 1399.99,
+    url: "https://www.amazon.com/dp/B0G4SX6C1G",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "$450 off the flagship."
+  },
+  {
+    product: "DualSense Edge Controller",
+    store: "Amazon",
+    category: "Gaming",
+    price: 169,
+    was: 199.99,
+    url: "https://www.amazon.com/s?k=dualsense+edge",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Pro controller, small cut."
+  },
+  {
+    product: "Echo Studio",
+    store: "Amazon",
+    category: "Smart Home",
+    price: 159.99,
+    was: 219.99,
+    url: "https://www.amazon.com/s?k=echo+studio",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Smart speaker discount."
+  },
+  {
+    product: "Fire TV Stick 4K",
+    store: "Amazon",
+    category: "TVs",
+    price: 19.99,
+    was: 59.99,
+    url: "https://www.amazon.com/s?k=fire+tv+stick+4k",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Two-thirds off streaming stick."
+  },
+  {
+    product: "Apple iPad (A16) 11th Gen Wi-Fi",
+    store: "Target",
+    category: "Tablets",
+    price: 379.99,
+    was: 449.99,
+    url: "https://www.target.com/p/apple-ipad-a16-10-9-inch-wi-fi-2025-11th-generation/-/A-94651515",
+    source: "The Shortcut roundup, checked Fri 27 Nov",
+    note: "Store page showed $379.99, reg $449.99."
+  }
 ];

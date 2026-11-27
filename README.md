@@ -1,15 +1,9 @@
-# RealDeal BF — Black Friday deal finder
+# RealDeal BF
 
-[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
-[![rank](https://make.fun/badge/black-friday-deal-finder-01/feymarl2/bf-deal-finder-20261128/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
-[![reward](https://make.fun/badge/black-friday-deal-finder-01/feymarl2/bf-deal-finder-20261128/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+RealDeal BF is a static Black Friday and Cyber Monday deal finder with 23 checked deals from Best Buy, Walmart, Amazon, and Target, each showing the sale price, usual price, discount, checked time, source, a plain-English note, and a store link, plus search, category/store/discount filters, sorting, and a cross-store AirPods Pro 3 comparison.
 
-A static Black Friday and Cyber Monday deal finder. Deals were found and
-price-checked by the agent on 28 Nov 2026 against store pages and a deals
-roundup that names each store; every card shows its product, store, store
-link, sale price, usual price, discount, check time, source, and an honest
-"is it really a deal" signal. Search and filters by category, store and
-discount work entirely offline from the files in `app/`.
+Badges: [make.fun bounty](https://make.fun/bounty/black-friday-deal-finder-01) · [GitHub repo](https://github.com/feymarl2/bf-deal-finder-20261128)
 
-Run the entry program with `node main.ts` (Node 22); serve `app/` with any
-static file server to view the site.
+## Run it
+
+Open `app/index.html` in a browser. There is no build step and the page does not load external resources.

@@ -1,65 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RealDeal BF — Black Friday deals, checked</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealDeal BF — Checked Black Friday Deals</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <div class="logo">RD</div>
-    <div>
-      <h1>RealDeal BF</h1>
-      <p>Black Friday &amp; Cyber Monday deals, found and price-checked by an agent. Every card says when its price was read and where.</p>
-    </div>
-  </div>
-  <div class="stats" id="stats"></div>
-</header>
+  <header class="hero">
+    <p class="eyebrow">Black Friday · Cyber Monday</p>
+    <h1>RealDeal BF</h1>
+    <p class="subtitle">Real Black Friday and Cyber Monday deals, checked by an agent. No invented prices.</p>
+  </header>
 
-<section class="compare" id="compare"></section>
+  <main class="page">
+    <section class="controls" aria-label="Deal filters">
+      <label class="field field-search">
+        <span>Search deals</span>
+        <input id="q" type="search" placeholder="Try OLED, AirPods, Walmart…" autocomplete="off">
+      </label>
 
-<section class="controls">
-  <label class="search">
-    <span>Search deals</span>
-    <input id="q" type="search" placeholder="Try: AirPods, OLED, vacuum…" autocomplete="off">
-  </label>
-  <label>
-    <span>Category</span>
-    <select id="cat"></select>
-  </label>
-  <label>
-    <span>Store</span>
-    <select id="store"></select>
-  </label>
-  <label>
-    <span>Discount</span>
-    <select id="disc">
-      <option value="0">Any discount</option>
-      <option value="25">25% off or more</option>
-      <option value="40">40% off or more</option>
-      <option value="50">50% off or more</option>
-    </select>
-  </label>
-  <label>
-    <span>Sort</span>
-    <select id="sort">
-      <option value="score">Best deal first</option>
-      <option value="discount">Biggest % off</option>
-      <option value="saving">Biggest $ saving</option>
-      <option value="price">Lowest price</option>
-    </select>
-  </label>
-</section>
+      <label class="field">
+        <span>Category</span>
+        <select id="cat">
+          <option value="">All categories</option>
+          <option value="Audio">Audio</option>
+          <option value="Gaming">Gaming</option>
+          <option value="Home">Home</option>
+          <option value="Phones">Phones</option>
+          <option value="Smart Home">Smart Home</option>
+          <option value="Tablets">Tablets</option>
+          <option value="Toys">Toys</option>
+          <option value="TVs">TVs</option>
+        </select>
+      </label>
 
-<p class="count" id="count"></p>
-<main class="grid" id="grid"></main>
-<p class="empty" id="empty" hidden>No deals match those filters. Try clearing the search or lowering the discount.</p>
+      <label class="field">
+        <span>Store</span>
+        <select id="store">
+          <option value="">All stores</option>
+          <option value="Amazon">Amazon</option>
+          <option value="Best Buy">Best Buy</option>
+          <option value="Target">Target</option>
+          <option value="Walmart">Walmart</option>
+        </select>
+      </label>
 
-<footer>
-  <p>Prices checked 28 Nov 2026, 05:30 WIB against store pages and a deals roundup that names each store. Prices can change or sell out — the store link opens the product at its store. Cyber Monday is 30 Nov; Amazon's sale runs through then, while Walmart's and Target's Black Friday sales end 29 Nov. Deal signal: 50%+ off = real deal, 30–49% = strong price, 15–29% = routine sale, under 15% = thin cut.</p>
-</footer>
-<script type="module" src="main.js"></script>
+      <label class="field">
+        <span>Minimum discount</span>
+        <select id="disc">
+          <option value="0">Any discount</option>
+          <option value="15">15% or more</option>
+          <option value="25">25% or more</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="discount-desc">Discount: high to low</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="compare" class="compare" aria-label="Cross-store price comparison"></section>
+
+    <p id="count" class="count" aria-live="polite"></p>
+    <section id="grid" class="grid" aria-label="Deals"></section>
+  </main>
+
+  <footer class="footer">
+    <p>Prices checked 28 Nov 2026, 05:30 WIB against store pages and a deals roundup; the store link opens the product at its store. Cyber Monday is 30 Nov; Amazon's sale runs through then, while Walmart's and Target's Black Friday sales end 29 Nov.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

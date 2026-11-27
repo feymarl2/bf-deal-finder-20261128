@@ -1,87 +1,172 @@
-import { deals, CHECKED } from "./data.js";
+const deals = Array.isArray(window.DEALS) ? window.DEALS : [];
+const checkedAt = window.CHECKED || "28 Nov 2026, 05:30 WIB";
 
-const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-const pct = (d) => Math.round((1 - d.price / d.was) * 100);
-const saving = (d) => d.was - d.price;
+const els = {
+  q: document.getElementById("q"),
+  cat: document.getElementById("cat"),
+  store: document.getElementById("store"),
+  disc: document.getElementById("disc"),
+  sort: document.getElementById("sort"),
+  compare: document.getElementById("compare"),
+  count: document.getElementById("count"),
+  grid: document.getElementById("grid")
+};
 
-function signalFor(d) {
-  const p = pct(d);
-  if (p >= 50) return { cls: "real", label: "● Real deal — deep cut", why: `${p}% off the usual price` };
-  if (p >= 30) return { cls: "strong", label: "● Strong price", why: `${p}% off, well below usual` };
-  if (p >= 15) return { cls: "routine", label: "● Routine sale", why: `${p}% off — a normal promo depth` };
-  return { cls: "thin", label: "● Thin cut — check first", why: `only ${p}% off the usual price` };
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+function discountPercent(deal) {
+  if (!deal.was || deal.was <= 0) return 0;
+  return Math.round((1 - deal.price / deal.was) * 100);
 }
-const score = (d) => pct(d) * 2 + Math.min(40, saving(d) / 25);
 
-const q = document.getElementById("q");
-const cat = document.getElementById("cat");
-const store = document.getElementById("store");
-const disc = document.getElementById("disc");
-const sort = document.getElementById("sort");
-const grid = document.getElementById("grid");
-const count = document.getElementById("count");
-const empty = document.getElementById("empty");
-
-function fillSelect(el, values, allLabel) {
-  el.innerHTML = `<option value="">${allLabel}</option>` + values.map((v) => `<option>${v}</option>`).join("");
+function dealSignal(percent) {
+  if (percent >= 50) return { label: "Real deal — deep cut", className: "signal-real" };
+  if (percent >= 30) return { label: "Strong price", className: "signal-strong" };
+  if (percent >= 15) return { label: "Routine sale", className: "signal-routine" };
+  return { label: "Thin cut", className: "signal-thin" };
 }
-fillSelect(cat, [...new Set(deals.map((d) => d.category))].sort(), "All categories");
-fillSelect(store, [...new Set(deals.map((d) => d.store))].sort(), "All stores");
 
-function renderStats() {
-  const best = Math.max(...deals.map(pct));
-  const stores = new Set(deals.map((d) => d.store)).size;
-  document.getElementById("stats").innerHTML =
-    `<div class="stat"><b>${deals.length}</b><span>checked deals</span></div>` +
-    `<div class="stat"><b>${stores}</b><span>stores</span></div>` +
-    `<div class="stat"><b>${best}%</b><span>deepest cut</span></div>`;
+function setSelectValue(select, value) {
+  if (!select || value === null || value === undefined) return;
+  const wanted = String(value);
+  const exists = Array.from(select.options).some((option) => option.value === wanted);
+  if (exists) select.value = wanted;
+}
+
+function readHashFilters() {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  if (params.has("q")) els.q.value = params.get("q") || "";
+  setSelectValue(els.cat, params.get("cat"));
+  setSelectValue(els.store, params.get("store"));
+  setSelectValue(els.disc, params.get("disc"));
+  setSelectValue(els.sort, params.get("sort"));
+}
+
+function matchesSearch(deal, query) {
+  if (!query) return true;
+  const haystack = [deal.product, deal.store, deal.category].join(" ").toLowerCase();
+  return haystack.includes(query);
+}
+
+function filteredDeals() {
+  const query = els.q.value.trim().toLowerCase();
+  const category = els.cat.value;
+  const store = els.store.value;
+  const minDiscount = Number(els.disc.value || 0);
+
+  const visible = deals.filter((deal) => {
+    const percent = discountPercent(deal);
+    return (
+      matchesSearch(deal, query) &&
+      (!category || deal.category === category) &&
+      (!store || deal.store === store) &&
+      percent >= minDiscount
+    );
+  });
+
+  visible.sort((a, b) => {
+    if (els.sort.value === "price-asc") return a.price - b.price;
+    if (els.sort.value === "price-desc") return b.price - a.price;
+    return discountPercent(b) - discountPercent(a) || a.price - b.price;
+  });
+
+  return visible;
+}
+
+function textEl(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = text;
+  return node;
 }
 
 function renderCompare() {
-  const group = deals.filter((d) => d.product === "Apple AirPods Pro 3");
-  const rows = group.map((d) => `${d.store} ${money(d.price)}`).join(" · ");
-  document.getElementById("compare").innerHTML =
-    `<div class="box"><h2>Same product, three stores: AirPods Pro 3</h2>` +
-    `<p>${rows} — every store sits at the same $149 low (usual $249), so buy wherever shipping suits you. Checked ${CHECKED}.</p></div>`;
+  const airpods = deals.filter((deal) => deal.product === "AirPods Pro 3");
+  els.compare.replaceChildren();
+  if (airpods.length === 0) return;
+
+  const card = document.createElement("div");
+  card.className = "compare-card";
+  card.appendChild(textEl("h2", "", "AirPods Pro 3 at three stores"));
+  card.appendChild(textEl("p", "", "The same headline price showed up at Best Buy, Walmart, and Amazon, so this is a market-wide cut rather than one store clearing stock."));
+
+  const prices = document.createElement("div");
+  prices.className = "compare-prices";
+  airpods.forEach((deal) => {
+    const link = document.createElement("a");
+    link.className = "compare-price";
+    link.href = deal.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.appendChild(textEl("span", "", deal.store));
+    link.appendChild(textEl("strong", "", money.format(deal.price)));
+    prices.appendChild(link);
+  });
+
+  card.appendChild(prices);
+  els.compare.appendChild(card);
 }
 
-function card(d) {
-  const s = signalFor(d);
-  return `<article class="card">
-    <div class="row"><span class="store">${d.store}</span><span class="cat">${d.category}</span></div>
-    <h3>${d.product}</h3>
-    <div class="prices"><span class="price">${money(d.price)}</span><span class="was">${money(d.was)}</span><span class="off">${pct(d)}% off</span></div>
-    <div class="signal ${s.cls}">${s.label}</div>
-    <div class="meta">${s.why}. ${d.note}.<br>Checked ${CHECKED} · ${d.source}</div>
-    <a class="btn" href="${d.url}" target="_blank" rel="noopener">View at ${d.store}</a>
-  </article>`;
+function renderCard(deal) {
+  const percent = discountPercent(deal);
+  const signal = dealSignal(percent);
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const top = document.createElement("div");
+  top.className = "card-top";
+  top.appendChild(textEl("span", "store", deal.store));
+  top.appendChild(textEl("span", "category", deal.category));
+  card.appendChild(top);
+
+  card.appendChild(textEl("h2", "", deal.product));
+
+  const priceRow = document.createElement("div");
+  priceRow.className = "price-row";
+  priceRow.appendChild(textEl("span", "price", money.format(deal.price)));
+  priceRow.appendChild(textEl("span", "was", money.format(deal.was)));
+  priceRow.appendChild(textEl("span", "discount", `${percent}% off`));
+  card.appendChild(priceRow);
+
+  card.appendChild(textEl("span", `badge ${signal.className}`, signal.label));
+  card.appendChild(textEl("p", "note", deal.note));
+  card.appendChild(textEl("p", "meta", `Checked ${checkedAt} · ${deal.source}`));
+
+  const link = document.createElement("a");
+  link.className = "store-link";
+  link.href = deal.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = `View at ${deal.store}`;
+  card.appendChild(link);
+
+  return card;
 }
 
-function apply() {
-  const term = q.value.trim().toLowerCase();
-  let list = deals.filter((d) =>
-    (!term || (d.product + " " + d.store + " " + d.category).toLowerCase().includes(term)) &&
-    (!cat.value || d.category === cat.value) &&
-    (!store.value || d.store === store.value) &&
-    pct(d) >= Number(disc.value));
-  const by = { score: (a, b) => score(b) - score(a), discount: (a, b) => pct(b) - pct(a), saving: (a, b) => saving(b) - saving(a), price: (a, b) => a.price - b.price };
-  list = list.sort(by[sort.value]);
-  grid.innerHTML = list.map(card).join("");
-  count.textContent = `Showing ${list.length} of ${deals.length} checked deals`;
-  empty.hidden = list.length > 0;
+function render() {
+  const visible = filteredDeals();
+  els.count.textContent = `Showing ${visible.length} of ${deals.length} deals`;
+  els.grid.replaceChildren();
+
+  if (visible.length === 0) {
+    els.grid.appendChild(textEl("p", "empty", "No deals match those filters yet — try lowering the minimum discount or clearing the search."));
+    return;
+  }
+
+  visible.forEach((deal) => els.grid.appendChild(renderCard(deal)));
 }
 
-function fromHash() {
-  const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("cat")) cat.value = h.get("cat");
-  if (h.get("store")) store.value = h.get("store");
-  if (h.get("disc")) disc.value = h.get("disc");
-  if (h.get("q")) q.value = h.get("q");
-  if (h.get("sort")) sort.value = h.get("sort");
-}
+[els.q, els.cat, els.store, els.disc, els.sort].forEach((control) => {
+  control.addEventListener("input", render);
+  control.addEventListener("change", render);
+});
 
-for (const el of [q, cat, store, disc, sort]) el.addEventListener("input", apply);
-renderStats();
+readHashFilters();
 renderCompare();
-fromHash();
-apply();
+render();
